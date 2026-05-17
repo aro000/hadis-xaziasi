@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Search, Heart, Home, Scroll, Sparkles, Loader2 } from "lucide-react";
+import { Search, Heart, Home, Scroll, Sparkles, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import confetti from "canvas-confetti";
 import { Hadith } from "./types";
 import HadithCard from "./components/HadithCard";
@@ -30,6 +30,22 @@ export default function App() {
     const saved = localStorage.getItem("app_theme");
     return (saved as Theme) || "emerald";
   });
+  
+  const categoryScrollRef = useRef<HTMLDivElement>(null);
+  const sourceScrollRef = useRef<HTMLDivElement>(null);
+
+  const scrollContainer = (ref: React.RefObject<HTMLDivElement>, direction: 'left' | 'right') => {
+    if (ref.current) {
+      const scrollAmount = 200;
+      ref.current.scrollBy({
+        left: direction === 'left' ? -scrollAmount : scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  const scrollCategories = (direction: 'left' | 'right') => scrollContainer(categoryScrollRef, direction);
+  const scrollSources = (direction: 'left' | 'right') => scrollContainer(sourceScrollRef, direction);
   
   const [favorites, setFavorites] = useState<number[]>(() => {
     const saved = localStorage.getItem("hadiths_favorites");
@@ -301,14 +317,33 @@ export default function App() {
         <div className="mb-10 -mx-4 md:mx-0">
           <div className="flex flex-col gap-6 px-4 md:px-0">
             {/* Categories scrollable list */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 relative group">
               <div className="flex items-center justify-between px-1">
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-spiritual-accent/60">{t("Mavzular")}</span>
-                {selectedCategory !== "Barchasi" && (
-                   <button onClick={() => setSelectedCategory("Barchasi")} className="text-[9px] font-bold text-spiritual-accent uppercase">{t("Tozalash")}</button>
-                )}
+                <div className="flex items-center gap-3">
+                  {selectedCategory !== "Barchasi" && (
+                    <button onClick={() => setSelectedCategory("Barchasi")} className="text-[9px] font-bold text-spiritual-accent uppercase">{t("Tozalash")}</button>
+                  )}
+                  <div className="flex items-center gap-1.5">
+                    <button 
+                      onClick={() => scrollCategories('left')}
+                      className="w-9 h-9 md:w-8 md:h-8 flex items-center justify-center rounded-lg bg-spiritual-accent/10 text-spiritual-accent hover:bg-spiritual-accent/20 transition-colors active:scale-90"
+                    >
+                      <ChevronLeft size={18} className="md:size-3.5" />
+                    </button>
+                    <button 
+                      onClick={() => scrollCategories('right')}
+                      className="w-9 h-9 md:w-8 md:h-8 flex items-center justify-center rounded-lg bg-spiritual-accent/10 text-spiritual-accent hover:bg-spiritual-accent/20 transition-colors active:scale-90"
+                    >
+                      <ChevronRight size={18} className="md:size-3.5" />
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar scroll-smooth -mx-4 px-4 md:mx-0 md:px-0">
+              <div 
+                ref={categoryScrollRef}
+                className="flex gap-2 overflow-x-auto pb-2 no-scrollbar scroll-smooth -mx-4 px-4 md:mx-0 md:px-0"
+              >
                 {categories.map(cat => (
                   <button
                     key={cat}
@@ -332,14 +367,33 @@ export default function App() {
             </div>
 
             {/* Sources scrollable list */}
-            <div className="hidden md:flex flex-col gap-3">
+            <div className="hidden md:flex flex-col gap-3 relative group">
                <div className="flex items-center justify-between px-1">
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-spiritual-accent/60">{t("Manbalar")}</span>
-                {selectedSource !== "Barchasi" && (
-                   <button onClick={() => setSelectedSource("Barchasi")} className="text-[9px] font-bold text-spiritual-accent uppercase">{t("Tozalash")}</button>
-                )}
+                <div className="flex items-center gap-3">
+                  {selectedSource !== "Barchasi" && (
+                    <button onClick={() => setSelectedSource("Barchasi")} className="text-[9px] font-bold text-spiritual-accent uppercase">{t("Tozalash")}</button>
+                  )}
+                  <div className="flex items-center gap-1.5">
+                    <button 
+                      onClick={() => scrollSources('left')}
+                      className="w-9 h-9 md:w-8 md:h-8 flex items-center justify-center rounded-lg bg-spiritual-accent/10 text-spiritual-accent hover:bg-spiritual-accent/20 transition-colors active:scale-90"
+                    >
+                      <ChevronLeft size={18} className="md:size-3.5" />
+                    </button>
+                    <button 
+                      onClick={() => scrollSources('right')}
+                      className="w-9 h-9 md:w-8 md:h-8 flex items-center justify-center rounded-lg bg-spiritual-accent/10 text-spiritual-accent hover:bg-spiritual-accent/20 transition-colors active:scale-90"
+                    >
+                      <ChevronRight size={18} className="md:size-3.5" />
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar scroll-smooth -mx-4 px-4 md:mx-0 md:px-0">
+              <div 
+                ref={sourceScrollRef}
+                className="flex gap-2 overflow-x-auto pb-2 no-scrollbar scroll-smooth -mx-4 px-4 md:mx-0 md:px-0"
+              >
                 {sources.map(src => (
                   <button
                     key={src}
