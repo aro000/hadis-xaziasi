@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import { Download, X, Send, Loader2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { toPng } from "html-to-image";
-import { Hadith } from "../types";
+import { Hadith } from "../data/hadiths";
 import { cn } from "../lib/utils";
 
 interface StoryCreatorProps {

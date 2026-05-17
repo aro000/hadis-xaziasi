@@ -7,7 +7,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Search, Heart, Home, Scroll, Sparkles, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
 import confetti from "canvas-confetti";
-import { Hadith } from "./types";
+import { Hadith, HADITHS } from "./data/hadiths";
 import HadithCard from "./components/HadithCard";
 import StoryCreator from "./components/StoryCreator";
 import { cn } from "./lib/utils";
@@ -18,8 +18,8 @@ type Script = "latin" | "cyrillic";
 type Theme = "emerald" | "ivory";
 
 export default function App() {
-  const [hadiths, setHadiths] = useState<Hadith[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [hadiths, setHadiths] = useState<Hadith[]>(HADITHS);
+  const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<Tab>("home");
   const [script, setScript] = useState<Script>(() => {
@@ -113,13 +113,8 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    fetch("/api/hadiths")
-      .then((res) => res.json())
-      .then((data) => {
-        setHadiths(data);
-        setLoading(false);
-      })
-      .catch((err) => console.error(err));
+    // We use local data now, but keep this for structure if we ever want to sync
+    // setLoading(false);
   }, []);
 
   useEffect(() => {

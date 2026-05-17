@@ -6,7 +6,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Quote, Sparkles, Share2, Heart, Loader2, ChevronRight, ChevronLeft, Copy, Check } from "lucide-react";
-import { Hadith } from "../types";
+import { Hadith } from "../data/hadiths";
 import { cn } from "../lib/utils";
 import { toCyrillic } from "../lib/scriptConverter";
 
