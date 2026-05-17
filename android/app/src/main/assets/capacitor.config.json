@@ -1,0 +1,8 @@
+{
+	"appId": "uz.hadis.xazinasi",
+	"appName": "Hadis Xazinasi",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	}
+}

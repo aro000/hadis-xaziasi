@@ -1,0 +1,6 @@
+{
+  "name": "Hadis Xazinasi",
+  "description": "Sahih hadislar to'plami va kundalik hikmatlar xazinasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
